@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GoCharting Auto Block Size</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="brand">Auto Block Size</span>
+      <span id="plan-badge" class="badge" hidden></span>
+    </header>
+
+    <main>
+      <section id="view-loading">
+        <p class="muted">Loading…</p>
+      </section>
+
+      <section id="view-signed-out" hidden>
+        <p>Sign in to sync your plan across devices.</p>
+        <button id="btn-sign-in" class="primary">Sign in with Google</button>
+      </section>
+
+      <section id="view-free" hidden>
+        <p class="email muted"></p>
+        <p>You're on the <strong>Free</strong> plan.</p>
+        <button id="btn-upgrade" class="primary">Upgrade to Pro</button>
+      </section>
+
+      <section id="view-pro" hidden>
+        <p class="email muted"></p>
+        <p>You're on <strong>Pro</strong>. Thank you!</p>
+        <p id="renewal" class="muted small"></p>
+        <button id="btn-manage" class="secondary">Manage subscription</button>
+      </section>
+
+      <p id="error" class="error" hidden></p>
+    </main>
+
+    <footer id="footer" hidden>
+      <button id="btn-refresh" class="link">Refresh</button>
+      <button id="btn-sign-out" class="link">Sign out</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
