@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c6ef5"/>
+      <stop offset="1" stop-color="#364fc7"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- footprint ladder: bid cells (left), ask cells (right), point of control in green -->
+  <rect x="20" y="24" width="40" height="24" rx="6" fill="#ffffff" fill-opacity="0.55"/>
+  <rect x="68" y="24" width="40" height="24" rx="6" fill="#ffffff" fill-opacity="0.9"/>
+  <rect x="20" y="52" width="40" height="24" rx="6" fill="#69db7c"/>
+  <rect x="68" y="52" width="40" height="24" rx="6" fill="#40c057"/>
+  <rect x="20" y="80" width="40" height="24" rx="6" fill="#ffffff" fill-opacity="0.9"/>
+  <rect x="68" y="80" width="40" height="24" rx="6" fill="#ffffff" fill-opacity="0.55"/>
+</svg>
