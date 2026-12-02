@@ -1,4 +1,4 @@
-// GoCharting Auto Block Size v1.0
+// Block Calculater v1.0
 // Whenever a chart opens or ANY chart gets a new symbol, its block size is set automatically:
 //   Market Profile / TPO chart -> profile formula   (0.05% of price, tiers <250 .01 | <1000 .05 | <4750 .1 | <10000 .5 | <20000 1 | else 5)
 //   footprint / orderflow chart -> orderflow formula (0.02% of price, tiers <250 .01 | <1000 .05 | <5000 .1 | <10000 .5 | <20000 1 | else 5)
@@ -239,14 +239,14 @@
   const fails = {};           // "idx:SYM" -> failed attempts
   let busy = false, dashWasBusy = false;
 
-  // ---------------------------------------------------------------- plan: TPO block size is Pro, orderflow is free
+  // ---------------------------------------------------------------- plan: every feature is Pro-only; Free users get nothing
   // MyExtPlan comes from content/plan-helper.js (cached plan written by the extension background/popup).
   // This is a convenience gate: the cache lives in the user's browser. The real source of truth is the server.
   let plan = 'free';
   const refreshPlan = () => MyExtPlan.getCachedPlan().then(p => {
     if (p === plan) return;
     plan = p;
-    if (p === 'pro') for (const k of Object.keys(done)) if (done[k].locked) delete done[k];   // just upgraded: do the TPO charts now
+    if (p === 'pro') for (const k of Object.keys(done)) if (done[k].locked) delete done[k];   // just upgraded: handle the charts now
   }).catch(() => {});
   refreshPlan();
   MyExtPlan.onPlanChanged(refreshPlan);
@@ -270,13 +270,13 @@
     for (const r of allRoots()) {
       const idx = rootIdx(r), sym = chartSym(r);
       if (!kindOf(idx) || !sym || (done[idx] && done[idx].sym === sym)) continue;
-      if (kindOf(idx) === 'mp' && plan !== 'pro') { done[idx] = { sym, value: null, locked: true }; locked.add(sym); continue; }
+      if (plan !== 'pro') { done[idx] = { sym, value: null, locked: true }; locked.add(sym); continue; }
       const ok = stockCheck(r, sym);
       if (ok === 'yes') todo.push(r);
       else if (ok === 'no') { done[idx] = { sym, value: null }; skipped.add(sym + ' (' + whyNot(sym) + ')'); }
     }
     if (skipped.size) status([...skipped].join(', ') + ' - only NSE stocks get a block size, not changed', '#475569');
-    if (locked.size) status([...locked].join(', ') + ' - TPO block size is a Pro feature (click the extension icon to upgrade)', '#b45309');
+    if (locked.size) status([...locked].join(', ') + ' - auto block size is a Pro feature (click the extension icon to upgrade)', '#b45309');
     if (!todo.length) return;
     busy = true;
     const rs = allRoots();
