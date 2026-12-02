@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "GoCharting Auto Block Size",
   "version": "1.3",
-  "description": "When a GoCharting chart opens (or its symbol changes), sets the block size by itself: orderflow/footprint charts = orderflow formula (0.02%), Market Profile/TPO charts (Pro) = profile formula (0.05%).",
+  "description": "Auto-sets the block size on GoCharting charts: orderflow/footprint (Free) and Market Profile/TPO (Pro).",
   "permissions": [
     "identity",
     "storage"
@@ -66,6 +66,5 @@
       ],
       "run_at": "document_start"
     }
-  ],
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmsUXJinmp907CiZKlafa2uwWJVlkvERwJkbpPdvigifFD30NXi0x2dQBt3a9eQZu9VquNesLFns64h8ZDNUR9MXX7yOTHQ/EdrgTezY8I1IkMFvt1AIl61udWRgUhdxGT1yUR3jxJpe82c+UToHj9nxClYrdQ/SQMICTnSPRLz3Fo9/AgS9v//BNqPJl3lTPXkAeUrB+rmZ482UnEzSDoM0CrCxuInE8s9mwOIUVBGF1IxfoRsPVaBbkTTDhNJ4QgBLRPvfe6vSPbfhvvcQo4S5C+fMjVcLwl22Dx+h4+aS4RbviupFn77N4twq3+60Er9bK7LS3u9dFvS5zZOXYLQIDAQAB"
+  ]
 }

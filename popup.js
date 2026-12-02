@@ -1,5 +1,5 @@
 import { APP_URL } from "./config.js";
-import { apiFetch, getGoogleToken, signOut } from "./lib/auth.js";
+import { apiFetch, getGoogleToken, lastAuthError, signOut } from "./lib/auth.js";
 import { clearEntitlement, readCachedEntitlement, refreshEntitlement } from "./lib/entitlement.js";
 
 const $ = (id) => document.getElementById(id);
@@ -75,7 +75,7 @@ $("btn-sign-in").addEventListener("click", async () => {
   const token = await getGoogleToken(true);
   if (!token) {
     setBusy(false);
-    showError("Sign-in was cancelled or is not available in this browser.");
+    showError(`Sign-in failed: ${lastAuthError || "cancelled or not available in this browser."}`);
     return;
   }
   await refresh();
