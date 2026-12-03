@@ -1,4 +1,4 @@
-// Block Calculater v1.0
+// Auto Block Size v1.0
 // Whenever a chart opens or ANY chart gets a new symbol, its block size is set automatically:
 //   Market Profile / TPO chart -> profile formula   (0.05% of price, tiers <250 .01 | <1000 .05 | <4750 .1 | <10000 .5 | <20000 1 | else 5)
 //   footprint / orderflow chart -> orderflow formula (0.02% of price, tiers <250 .01 | <1000 .05 | <5000 .1 | <10000 .5 | <20000 1 | else 5)

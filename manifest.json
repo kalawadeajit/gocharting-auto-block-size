@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Block Calculater",
-  "version": "1.4",
+  "name": "Auto Block Size",
+  "version": "1.5",
   "description": "Pro: auto-sets the block size on GoCharting orderflow, footprint and Market Profile/TPO charts.",
   "permissions": [
     "identity",
@@ -22,7 +22,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Block Calculater",
+    "default_title": "Auto Block Size",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

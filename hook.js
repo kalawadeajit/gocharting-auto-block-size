@@ -1,4 +1,4 @@
-// Block Calculater - page part.
+// Auto Block Size - page part.
 // Reads the chart layout GoCharting loads/saves (/api/chart) and tells content.js what each chart is:
 //   Market Profile / TPO visible  -> "mp"   (profile block)
 //   footprint / orderflow visible -> "of"   (orderflow block)
